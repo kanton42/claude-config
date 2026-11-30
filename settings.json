@@ -85,6 +85,17 @@
         ]
       }
     ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "prompt",
+            "statusMessage": "Checking for unfinished work",
+            "prompt": "You are a stop-guard for a Claude Code session. Hook input JSON: $ARGUMENTS\n\nDecide whether Claude ended its turn while work it had committed to is still unfinished and could be continued without the user.\n\nReturn {\"ok\": true} (allow the stop) if ANY of these hold:\n- stop_hook_active is true\n- the last message asks the user a question, or requests a decision, approval, credentials or information\n- it reports the task as done, or blocked by something only the user can resolve\n- it only offers optional follow-ups\n- it says it is waiting for a background agent, task or command that will notify it, or for a usage-limit reset\n- it is simply an answer or explanation\n\nReturn {\"ok\": false, \"reason\": \"Continue: <the concrete next step, one sentence>\"} only if the message clearly shows planned steps remaining that Claude stopped on without reason, e.g. it ends with 'Next I will...' or 'Now let me...', lists unfinished plan steps, or says it will continue.\n\nWhen unsure, return {\"ok\": true}."
+          }
+        ]
+      }
+    ],
     "Notification": [
       {
         "matcher": "",
@@ -103,6 +114,7 @@
     }
   },
   "askUserQuestionTimeout": "10m",
+  "autoContinueAtUsageLimit": true,
   "inputNeededNotifEnabled": true,
   "agentPushNotifEnabled": true
 }
