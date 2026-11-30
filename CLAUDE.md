@@ -58,6 +58,11 @@ Load the **`working-with-claude`** skill for the full playbook; the always-on ru
   (`<task>`, `<context>`, `<constraints>`, `<output_format>`). Cap response length. Pick model by task
   (top tier for synthesis/review, mid for implementation, cheap for noisy work). Run independent subagents
   in parallel (multiple tool calls in one message).
+- **Usage-limit recovery:** after continuing from a usage-limit (or other API-error) interruption,
+  check every subagent started before it. Resume each one that failed or was cut off via
+  `SendMessage` to its agent ID (it keeps its full history); don't re-spawn it or drop its work.
+  Resume a failed workflow with `resumeFromRunId`; for agent-team teammates, message them to
+  restart their turn.
 
 ## How to ship code
 - **Pre-commit gate:** run lint + types + tests BEFORE every commit (the `block-no-verify` hook enforces it).
