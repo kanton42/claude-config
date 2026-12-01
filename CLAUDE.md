@@ -3,7 +3,8 @@
 ## About me / my projects
 - Data-Scientist with statistics, physics, and machine-learning background; working in logistics, optimization, simulating, forecasting, modeling, strategic solutions
 - At the initialization of a new project, initialize git (if not already existing) and create a **private** github repository using GitHub CLI (gh repo create) to which major code advancements are pushed
-  - Then Configure the remote as origin and push the initial commit. 
+  - Then Configure the remote as origin and push the initial commit.
+- Real data is noisy, so 100 % accuracy is never reached. Prefer the simplest model that captures the dominant effects and stays stable under data fluctuations, and avoid overfitting details, unless the project's CLAUDE.md or my direct instruction asks for more elaborate modeling.
 
 ## Environment
 - Local: Windows 11, VS Code with the Claude Code extension.
