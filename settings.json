@@ -73,6 +73,15 @@
             "command": "bash ~/.claude/hooks/rm_guard.sh"
           }
         ]
+      },
+      {
+        "matcher": "AskUserQuestion",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/away-guard.sh"
+          }
+        ]
       }
     ],
     "PreCompact": [
