@@ -23,7 +23,6 @@ Parentheses and command substitutions elsewhere (method calls, foreach,
 import json
 import os
 import re
-import shlex
 import sys
 import tempfile
 
@@ -282,12 +281,35 @@ def split_segments(cmd, shell):
     return [s.strip() for s in segs if s.strip()]
 
 
-def tokenize(seg):
-    # posix=False keeps Windows backslashes intact; strip quotes ourselves.
-    try:
-        toks = shlex.split(seg, posix=False)
-    except ValueError:
+def split_words(seg):
+    """Split at unquoted whitespace and drop the quotes, so partly quoted words
+    like "$S"/x.png stay one word. Backslashes stay literal (Windows paths),
+    as with shlex posix=False, which split "$S"/x.png into two words.
+    """
+    out, cur, quote, quoted = [], [], None, False
+    for ch in seg:
+        if quote:
+            if ch == quote:
+                quote = None
+            else:
+                cur.append(ch)
+        elif ch in "'\"":
+            quote, quoted = ch, True
+        elif ch.isspace():
+            if cur or quoted:
+                out.append("".join(cur))
+            cur, quoted = [], False
+        else:
+            cur.append(ch)
+    if quote:
         raise Ask("unparseable command")
+    if cur or quoted:
+        out.append("".join(cur))
+    return out
+
+
+def tokenize(seg):
+    toks = split_words(seg)
     out, skip = [], False
     for t in toks:
         if skip:
@@ -297,7 +319,7 @@ def tokenize(seg):
             # bare `>` / `2>` takes the next token as its target
             skip = re.fullmatch(r"\d*(?:>>?|<|&>)", t) is not None
             continue
-        out.append(t.strip("\"'"))
+        out.append(t)
     return out
 
 

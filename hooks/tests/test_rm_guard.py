@@ -75,6 +75,12 @@ CASES = [
     (B, "S=/c/Users/AntonKlimek/proj/out; rm -rf $S/a ${S}/b", "allow"),
     (B, "export S=/c/Windows; rm -rf $S/x", "ask"),
     (B, "D=build && cd $D && rm -rf tmp", "allow"),
+    # partly quoted words: "$S"/x stays one word
+    (B, 'S="' + TMP.replace("\\", "/") + '/sp"; sed -i \'s/a\\[2\\]/a[0]/\' "$S/f.py"; rm -f "$S"/step_*.png', "allow"),
+    (B, 'rm -f "$TMPDIR"/x.png', "allow"),
+    (B, 'S="/c/Windows"; rm -f "$S"/x.png', "ask"),
+    (B, 'rm -rf "/c/Users/AntonKlimek/proj"/../other', "ask"),
+    (B, 'rm -f "build"/x \'out\'/y', "allow"),
     (B, "S=$UNSET_X/a; rm -rf $S", "ask"),
     (B, "cd $UNSET_X && rm -rf /c/Users/AntonKlimek/proj/a", "allow"),
     (B, "cd $UNSET_X && rm -rf a", "ask"),
