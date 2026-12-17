@@ -29,7 +29,7 @@
     "ask": [
       "Bash(git reset --hard:*)"
     ],
-    "defaultMode": "default"
+    "defaultMode": "auto"
   },
   "hooks": {
     "UserPromptSubmit": [
@@ -112,7 +112,9 @@
     }
   },
   "askUserQuestionTimeout": "10m",
+  "autoUpdatesChannel": "latest",
   "autoContinueAtUsageLimit": true,
   "inputNeededNotifEnabled": true,
-  "agentPushNotifEnabled": true
+  "agentPushNotifEnabled": true,
+  "theme": "auto"
 }
