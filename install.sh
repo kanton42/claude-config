@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install this global Claude Code config into ~/.claude (Linux, macOS, Git Bash on Windows).
+# Install this global Claude Code config into ~/.claude (Linux).
 # Usage: bash install.sh [repo-url] [branch]   (branch default: linux, or $CLAUDE_CONFIG_BRANCH)
 # Files in ~/.claude that the repo also tracks are backed up to ~/.claude/backups/pre-config-<timestamp>/.
 # Everything else in ~/.claude (credentials, sessions, projects) is left untouched.

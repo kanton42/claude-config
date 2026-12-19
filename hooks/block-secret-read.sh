@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# block-secret-read (PreToolUse/Bash|PowerShell): permission deny rules like Read(~/.ssh/**) only cover the
-# Read tool, so `cat ~/.ssh/id_rsa` or `Get-Content $HOME\.aws\credentials` would bypass them. This hook asks
+# block-secret-read (PreToolUse/Bash): permission deny rules like Read(~/.ssh/**) only cover the
+# Read tool, so `cat ~/.ssh/id_rsa` or `less ~/.aws/credentials` would bypass them. This hook asks
 # for confirmation when a shell command references a known secret location. Text match only: it stops
 # accidental reads, not a deliberately obfuscated path.
 input=$(cat)

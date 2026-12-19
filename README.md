@@ -2,9 +2,9 @@
 
 Global (user-level) Claude Code configuration, versioned directly in `~/.claude`.
 
-**This is the `linux` branch** (Ubuntu machine). `main` is the Windows configuration. Hooks and tests
-are kept cross-platform, so fixes to them can be cherry-picked between the branches; `CLAUDE.md`
-(Environment section) and this README are the intended differences.
+**This is the `linux` branch** (Ubuntu machine): Linux-only, Bash hooks only. `main` is the Windows
+configuration (PowerShell support, toast notifications). Hook fixes usually need porting by hand
+between the branches.
 Project-specific settings live in each project's own `CLAUDE.md` / `.claude/` and are not part of this repo.
 
 ## Contents
@@ -25,22 +25,21 @@ allowlisting them there.
 
 ```bash
 gh repo clone kanton42/claude-config /tmp/cc -- -b linux && bash /tmp/cc/install.sh
-# Windows config instead: bash /tmp/cc/install.sh "" main   (or CLAUDE_CONFIG_BRANCH=main)
 ```
 
 Existing files that the repo would overwrite are backed up to `~/.claude/backups/pre-config-<timestamp>/`.
-Requires `git`, `bash`, `jq` and `python3` (hooks); on Linux `notify-send` (`libnotify-bin`) for desktop
-notifications, and the VS Code `code` command for click-to-focus.
+Requires `git`, `bash`, `jq` and `python3` (hooks), `notify-send` (`libnotify-bin`) for desktop
+notifications, the VS Code `code` command for click-to-focus, and `node` for the docx/pptx skills
+and `/cost-report`.
 
 ## Tests
 
 ```bash
-python3 ~/.claude/hooks/tests/test_rm_guard.py   # Windows-only cases are skipped off Windows
+python3 ~/.claude/hooks/tests/test_rm_guard.py
 python3 ~/.claude/hooks/tests/test_away.py
 ```
 
 ## Update
 
 Edit in place in `~/.claude`, then `git -C ~/.claude commit -am "..." && git -C ~/.claude push`.
-Elsewhere: `git -C ~/.claude pull`. To carry a hook fix to the other machine's branch:
-`git -C ~/.claude fetch && git -C ~/.claude cherry-pick <sha>` on that branch.
+Elsewhere: `git -C ~/.claude pull`.

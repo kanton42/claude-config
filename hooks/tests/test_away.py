@@ -1,5 +1,4 @@
-"""Tests for away.sh + away-guard.sh.
-Run: python3 ~/.claude/hooks/tests/test_away.py  (Windows: ~/miniconda3/python.exe ...)"""
+"""Tests for away.sh + away-guard.sh. Run: python3 ~/.claude/hooks/tests/test_away.py"""
 import json, os, subprocess, sys, tempfile, time
 
 HOOKS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")

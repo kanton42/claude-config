@@ -1,4 +1,4 @@
-# Hook scripts run under bash on Windows and Linux: keep LF line endings.
+# Hook scripts run under bash: keep LF line endings.
 *.sh text eol=lf
 
 # Effort clicks in Claude Code rewrite "effortLevel" in settings.json. The

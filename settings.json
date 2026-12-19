@@ -16,8 +16,7 @@
       "Skill",
       "TodoWrite",
       "ToolSearch",
-      "Bash",
-      "PowerShell"
+      "Bash"
     ],
     "deny": [
       "Read(./secrets/**)",
@@ -53,7 +52,7 @@
         ]
       },
       {
-        "matcher": "Bash|PowerShell",
+        "matcher": "Bash",
         "hooks": [
           {
             "type": "command",
@@ -66,7 +65,7 @@
         ]
       },
       {
-        "matcher": "Bash|PowerShell",
+        "matcher": "Bash",
         "hooks": [
           {
             "type": "command",
