@@ -1,8 +1,13 @@
-"""Regression tests for rm_guard. Run: ~/miniconda3/python.exe ~/.claude/hooks/tests/test_rm_guard.py"""
+"""Regression tests for rm_guard.
+Run: python3 ~/.claude/hooks/tests/test_rm_guard.py  (Windows: ~/miniconda3/python.exe ...)
+Off Windows, PowerShell and C:-drive cases are skipped; POSIX_CASES cover Linux/macOS paths."""
 import json, os, subprocess, sys, tempfile
 
-HOOK = os.path.expanduser("~/.claude/hooks/rm_guard.sh")
-P = r"C:\Users\AntonKlimek\proj"
+HOOK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rm_guard.sh")
+IS_WIN = os.name == "nt"
+# Off Windows the Git Bash form is an ordinary (nonexistent) absolute path, so the
+# /c/Users/... cases below keep their meaning.
+P = r"C:\Users\AntonKlimek\proj" if IS_WIN else "/c/Users/AntonKlimek/proj"
 TMP = tempfile.gettempdir()
 B, PS = "Bash", "PowerShell"
 CASES = [
@@ -132,6 +137,21 @@ CASES = [
     (B, "ls -la", "none"),
     (B, "echo rm", "none"),
 ]
+HOME = os.path.expanduser("~")
+POSIX_CASES = [
+    (B, "rm -rf /", "ask"),
+    (B, "rm -rf /etc/x", "ask"),
+    (B, f"rm -rf {HOME}/Documents/x", "ask"),
+    (B, "rm -rf ~/x", "ask"),
+    (B, "rm -rf /tmp/x", "allow"),
+    (B, "cd /tmp && rm -rf x", "allow"),
+    (B, "sudo rm -rf /var/lib/x", "ask"),
+]
+skipped = 0
+if not IS_WIN:
+    kept = [c for c in CASES if c[0] != PS and "C:\\" not in c[1]]
+    skipped = len(CASES) - len(kept)
+    CASES = kept + POSIX_CASES
 env = {**os.environ, "CLAUDE_PROJECT_DIR": P, "TMPDIR": TMP}
 env.pop("NOT_SET_VAR", None)
 bad = 0
@@ -147,5 +167,5 @@ for tool, cmd, want in CASES:
     ok = got == want
     bad += not ok
     print(f"{'OK ' if ok else 'BAD'} [{tool[:2]}] {cmd[:60]:60} -> {got:5} {why}")
-print(f"{len(CASES) - bad}/{len(CASES)} passed")
+print(f"{len(CASES) - bad}/{len(CASES)} passed" + (f" ({skipped} Windows-only skipped)" if skipped else ""))
 sys.exit(bad)

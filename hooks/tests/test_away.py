@@ -1,7 +1,8 @@
-"""Tests for away.sh + away-guard.sh. Run: ~/miniconda3/python.exe ~/.claude/hooks/tests/test_away.py"""
+"""Tests for away.sh + away-guard.sh.
+Run: python3 ~/.claude/hooks/tests/test_away.py  (Windows: ~/miniconda3/python.exe ...)"""
 import json, os, subprocess, sys, tempfile, time
 
-HOOKS = os.path.expanduser("~/.claude/hooks")
+HOOKS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 FLAG = os.path.join(tempfile.mkdtemp(), "away")
 ENV = {**os.environ, "CLAUDE_AWAY_FLAG": FLAG}
 

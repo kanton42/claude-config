@@ -7,8 +7,9 @@
 - Real data is noisy, so 100 % accuracy is never reached. Prefer the simplest model that captures the dominant effects and stays stable under data fluctuations, and avoid overfitting details, unless the project's CLAUDE.md or my direct instruction asks for more elaborate modeling.
 
 ## Environment
-- Local: Windows 11, VS Code with the Claude Code extension.
-- Python via miniconda3; one conda env per project, Python versions differ per env.
+- Local: Ubuntu 26.04 LTS (bash), VS Code with the Claude Code extension.
+- Python via miniconda3 (`~/miniconda3`, conda-forge as the only channel); one conda env per project,
+  Python versions differ per env. The system `python3` is for the OS only: never install packages into it.
 - The project env is defined in `environment.yml` (env name = its `name:` field).
   - Check first: `conda env list`. If the env is missing but `environment.yml` exists, create it:
     `conda env create -f environment.yml`.
